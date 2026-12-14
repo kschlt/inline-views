@@ -1,19 +1,26 @@
 # inline-views
 
-Renders compact view JSON (graphs, tables, metrics, charts, lists) as accessible HTML/SVG inside a chat widget.
-The author writes the view; this file draws it deterministically. Built from a private workbench; this repo holds only the bundle.
+Renders compact view JSON (graphs, tables, metrics, charts, lists, tabs, reveal) as accessible HTML/SVG inside a chat widget.
+The author writes the view; this file draws it deterministically, in the host's theme. This repo holds only the built bundle
+and the authoring guide for that version ([AUTHORING.md](AUTHORING.md)); it is built from a private workbench.
 
 ## Use in a widget
 
 ```html
+<div class="iu-ph">One-line summary of what the visual shows</div>
 <script type="application/x-iu-view" data-lang="de">{"type":"items","items":[{"label":"Example"}]}</script>
-<script src="https://cdn.jsdelivr.net/gh/kschlt/inline-views@v0.1.0-alpha.1/dist/widget.min.js"></script>
+<script type="module">import('https://cdn.jsdelivr.net/gh/kschlt/inline-views@COMMIT_SHA/dist/widget.min.js').then(m=>m.render(),()=>document.querySelectorAll('.iu-ph').forEach(p=>p.append(' (Grafik nicht geladen)')))</script>
 ```
 
-Always pin a version tag. No network calls, no storage, no eval of author content.
+- The placeholder must be visible markup: a widget that consists only of scripts is not shown by the Claude iOS app.
+  Once the view is drawn, the loader removes the placeholder. If the import fails, the summary stays.
+- Pin the full commit SHA of a release (listed in each GitHub release). Unlike a tag, a SHA cannot be moved.
+- Escape `</` inside JSON strings as `<\/`, so that a value cannot end the script element.
+- View content never leaves the widget. jsDelivr sees the request for the bundle (IP address, user agent, time), as with any CDN.
+  The bundle makes no network calls, uses no storage and does not evaluate author content.
 
 ## Versions
 
-[Semantic Versioning 2.0](https://semver.org/). Every release is an annotated git tag `vX.Y.Z` with a section in
-[CHANGELOG.md](CHANGELOG.md). Before 1.0.0 anything may change between minor versions. Prereleases (`-alpha.N`, `-beta.N`)
-are marked as pre-releases on GitHub and will be published to npm under the `next` tag, never `latest`.
+[Semantic Versioning 2.0](https://semver.org/). Every release has a section in [CHANGELOG.md](CHANGELOG.md) and a GitHub release
+with its commit SHA. Before 1.0.0, anything may change between minor versions. Prereleases (`-alpha.N`, `-beta.N`) are marked as
+pre-releases and will go to npm under the `next` tag, never `latest`. Published versions are never deleted, so old messages keep rendering.
