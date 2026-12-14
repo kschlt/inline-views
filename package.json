@@ -1,0 +1,14 @@
+{
+  "name": "inline-views",
+  "version": "0.1.0-alpha.1",
+  "description": "Renders compact view JSON (graphs, tables, metrics, charts) as accessible HTML/SVG inside chat widgets.",
+  "main": "dist/widget.min.js",
+  "files": [
+    "dist/"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kschlt/inline-views.git"
+  }
+}
