@@ -1,0 +1,29 @@
+{
+  "name": "inline-views",
+  "version": "0.1.0-alpha.4",
+  "description": "Draws ```view blocks (graphs, charts, tables, metrics, sketches, tabs) inside Claude's replies in the terminal. Display only.",
+  "author": {
+    "name": "kschlt",
+    "url": "https://github.com/kschlt/inline-views"
+  },
+  "repository": "https://github.com/kschlt/inline-views",
+  "license": "MIT",
+  "userConfig": {
+    "lang": {
+      "type": "string",
+      "title": "Language",
+      "description": "Language of the drawing's own words, such as \"unknown\" or \"target\"",
+      "options": [
+        "en",
+        "de"
+      ],
+      "default": "en"
+    },
+    "tabRow": {
+      "type": "boolean",
+      "title": "Tab row above the prompt",
+      "description": "Outside fullscreen: switch the latest tabs or detail by keyboard (ctrl+x tab, arrows, Enter) instead of showing all of it at once",
+      "default": false
+    }
+  }
+}

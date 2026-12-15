@@ -1,7 +1,7 @@
 # inline-views
 
 Renders compact view JSON (graphs, tables, metrics, charts, lists, tabs, reveal) as accessible HTML/SVG inside a chat widget.
-The author writes the view; this file draws it deterministically, in the host's theme. This repo holds only the built bundles
+The author writes the view; this file draws it deterministically, in the host's theme. This repo holds only the built bundles, the Claude Code plugin
 and the authoring guide for that version ([AUTHORING.md](AUTHORING.md)); it is built from a private workbench.
 
 ## Use in a widget
@@ -19,7 +19,25 @@ and the authoring guide for that version ([AUTHORING.md](AUTHORING.md)); it is b
 - View content never leaves the widget. jsDelivr sees the request for the bundle (IP address, user agent, time), as with any CDN.
   The bundle makes no network calls, uses no storage and does not evaluate author content.
 
-## Use in a terminal host (experimental)
+## Use in Claude Code (experimental)
+
+The plugin in [claude-code/](claude-code) draws view blocks in the terminal. At the prompt:
+
+```
+/plugin install inline-views --marketplace kschlt/inline-views
+```
+
+Or for one session, from a checkout: `claude --plugin-dir inline-views/claude-code`.
+
+- The guide comes along as a skill, which Claude loads when a picture helps. To save that step, put the text of
+  [AUTHORING.md](AUTHORING.md) into your own instructions instead.
+- The drawing follows the window's width and your theme. In fullscreen you switch tabs by click or arrow keys; elsewhere
+  all tabs are visible. The option `tabRow` adds a row above the prompt to switch the latest ones by keyboard.
+- It only draws. It has no tool, permission or prompt hooks and uses no network, files or processes. A block that does not
+  parse stays a normal code block, and `/copy` always gives the source.
+- Terminal only: the VS Code extension and the Desktop app show the source.
+
+## Use in another terminal host (experimental)
 
 `dist/terminal.mjs` turns one view block into plain data that a terminal host maps onto its own elements. It has no
 dependencies and uses no DOM, network, files or processes.

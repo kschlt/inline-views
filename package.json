@@ -1,6 +1,6 @@
 {
   "name": "inline-views",
-  "version": "0.1.0-alpha.3",
+  "version": "0.1.0-alpha.4",
   "description": "Renders compact view JSON (graphs, tables, metrics, charts) as accessible HTML/SVG inside chat widgets, or as text parts for a terminal.",
   "type": "module",
   "main": "dist/widget.min.js",
@@ -11,6 +11,7 @@
   },
   "files": [
     "dist/",
+    "claude-code/",
     "AUTHORING.md",
     "SHA256SUMS"
   ],

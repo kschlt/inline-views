@@ -7,6 +7,16 @@ release; prereleases (`-alpha.N`, `-beta.N`) are for testing only.
 
 ## [Unreleased]
 
+## [0.1.0-alpha.4] - 2026-12-15
+
+### Added
+- `claude-code/`: a Claude Code plugin that draws view blocks in the terminal, with the authoring guide as a skill. It only
+  draws. Options: `lang` (en, de) and `tabRow` (switch tabs by keyboard outside fullscreen).
+- `.claude-plugin/marketplace.json`, so the plugin can be installed from this repo.
+
+### Fixed
+- Terminal outline: long rows wrap at words inside the window and keep the tree's vertical lines; group names stay whole.
+
 ## [0.1.0-alpha.3] - 2026-12-15
 
 ### Added
@@ -53,7 +63,8 @@ First prerelease, for testing inside Claude widgets.
   composition (row, column, grid, panel), tabs, reveal.
 - Theme taken from the host's CSS variables (light and dark); no network calls, storage or eval of author content.
 
-[Unreleased]: https://github.com/kschlt/inline-views/compare/v0.1.0-alpha.3...HEAD
+[Unreleased]: https://github.com/kschlt/inline-views/compare/v0.1.0-alpha.4...HEAD
+[0.1.0-alpha.4]: https://github.com/kschlt/inline-views/releases/tag/v0.1.0-alpha.4
 [0.1.0-alpha.3]: https://github.com/kschlt/inline-views/releases/tag/v0.1.0-alpha.3
 [0.1.0-alpha.2]: https://github.com/kschlt/inline-views/releases/tag/v0.1.0-alpha.2
 [0.1.0-alpha.1]: https://github.com/kschlt/inline-views/releases/tag/v0.1.0-alpha.1
