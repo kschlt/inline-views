@@ -1,10 +1,18 @@
 {
   "name": "inline-views",
-  "version": "0.1.0-alpha.2",
-  "description": "Renders compact view JSON (graphs, tables, metrics, charts) as accessible HTML/SVG inside chat widgets.",
+  "version": "0.1.0-alpha.3",
+  "description": "Renders compact view JSON (graphs, tables, metrics, charts) as accessible HTML/SVG inside chat widgets, or as text parts for a terminal.",
+  "type": "module",
   "main": "dist/widget.min.js",
+  "exports": {
+    ".": "./dist/widget.min.js",
+    "./terminal": "./dist/terminal.mjs",
+    "./AUTHORING.md": "./AUTHORING.md"
+  },
   "files": [
-    "dist/"
+    "dist/",
+    "AUTHORING.md",
+    "SHA256SUMS"
   ],
   "license": "MIT",
   "repository": {

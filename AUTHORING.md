@@ -2,7 +2,7 @@
 
 Write one Markdown message. Add a visual only when it makes relationships, structure, status or proportions faster to grasp than prose; otherwise plain Markdown is correct. A visual replaces the prose it conveys: do not repeat its content. Give context before it, ask the actual question after it.
 
-A visual is a fenced block with language `view` containing strict JSON (one object). Choose the simplest type that fits:
+A visual is a fenced block with language `view` containing strict JSON (one object). Start the message with a sentence, never with the block, and always write the opening line ```view. Choose the simplest type that fits:
 
 - `items` — list of entries: `{"type":"items","title"?,"ordered"?:bool,"items":[{"label","text"?,"status"?,"icon"?,"note"?,"detail"?}]}`
 - `table` — rows × columns: `{"type":"table","columns":["A",{"label":"B","align":"end","unit":"ms"}],"rows":[["x",12,null]]}`. Cell = string | number | boolean | null (null = unknown) | `{"value","status"?,"note"?,"unit"?}`.

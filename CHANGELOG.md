@@ -7,6 +7,24 @@ release; prereleases (`-alpha.N`, `-beta.N`) are for testing only.
 
 ## [Unreleased]
 
+## [0.1.0-alpha.3] - 2026-12-15
+
+### Added
+- `dist/terminal.mjs`: the same view JSON as text parts for a terminal (box drawing, curves, outline), for hosts such as a
+  Claude Code mod. Experimental: the part format may change in any prerelease.
+- `SHA256SUMS` for the two bundles and the guide, all built from one commit.
+
+### Changed
+- `AUTHORING.md`: start the message with a sentence, never with the block, and always write the opening line. Without it one
+  model sometimes left the opening line out, and the raw JSON was shown.
+- The package is an ES module with the exports `.` (widget) and `./terminal`.
+
+### Fixed
+- Graph: an edge label on a side route (back edge or long skip edge) no longer covers a node. The next side lane now starts beyond
+  the label, so the label sits next to its own edge.
+- Graph: side routes that meet the same node get separate attach points, so their arrowheads no longer overlap.
+- Graph: a graph narrower than the message is centred instead of sitting at the left edge.
+
 ## [0.1.0-alpha.2] - 2026-12-14
 
 ### Changed
@@ -35,6 +53,7 @@ First prerelease, for testing inside Claude widgets.
   composition (row, column, grid, panel), tabs, reveal.
 - Theme taken from the host's CSS variables (light and dark); no network calls, storage or eval of author content.
 
-[Unreleased]: https://github.com/kschlt/inline-views/compare/v0.1.0-alpha.2...HEAD
+[Unreleased]: https://github.com/kschlt/inline-views/compare/v0.1.0-alpha.3...HEAD
+[0.1.0-alpha.3]: https://github.com/kschlt/inline-views/releases/tag/v0.1.0-alpha.3
 [0.1.0-alpha.2]: https://github.com/kschlt/inline-views/releases/tag/v0.1.0-alpha.2
 [0.1.0-alpha.1]: https://github.com/kschlt/inline-views/releases/tag/v0.1.0-alpha.1
