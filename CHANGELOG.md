@@ -7,6 +7,28 @@ release; prereleases (`-alpha.N`, `-beta.N`) are for testing only.
 
 ## [Unreleased]
 
+## [0.1.0-alpha.5] - 2026-12-16
+
+### Added
+- `sequence`: messages between participants in time order. Shown as lifelines when they fit, as a numbered step list
+  when the message is narrow.
+- State machines: a `graph` with `start` and `final` draws start and final markers, and each edge label is the event.
+- Chart ranges: `range` per value, `rangeLabel`, and `kind: "point"` (dot and whisker) for uncertainty and intervals.
+- `timeline`: dated phases and milestones with dependencies (`after`) and an optional `today` line. Dates are shown as
+  the author gives them, with no added year.
+- `matrix`: 2×2 or 3×3 positioning map from words (`low`, `mid`, `high`), never scores.
+- Data models: a `graph` node may carry `fields` with keys, an edge end may point at a field row (`"node.field"`),
+  edges may carry cardinality (`card`), and `kind: "is-a"` draws inheritance. Large schemas switch to an overview with
+  details per table.
+- Every new view also has a terminal form and a plain-text fallback, and works nested inside `row`, `column`, `grid`,
+  `panel`, `tabs` and `reveal`.
+- `AUTHORING.md`: one line per new view. The guide says to set keys, types and cardinality only where the source states
+  them.
+
+Evidence: one-shot replies by Claude Haiku (Claude Code agent alias) on unseen cases, compared blind against alpha.4 by
+two raters. For these six views: 24:0 on desktop and in the terminal, 20:2 on the phone (workbench
+`experiments/hardness/summary.md`; the phone losses were fixed afterwards and not re-rated).
+
 ## [0.1.0-alpha.4] - 2026-12-15
 
 ### Added
