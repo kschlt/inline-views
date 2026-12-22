@@ -3,7 +3,7 @@ name: inline-visuals
 description: "Draw a process, relations, states, numbers, dates, options or a layout inline in a reply."
 ---
 
-# Inline visuals (inline-visuals v0.1.0-alpha.8)
+# Inline visuals (inline-visuals v0.1.0-alpha.9)
 
 Add a visual only when it makes relationships, structure, status or proportions faster to grasp than prose; otherwise plain Markdown is correct. A visual replaces the prose it conveys: do not repeat its content. Give context before it, ask the actual question after it. You describe the content as one strict JSON object (a view); a fixed renderer draws it.
 
@@ -14,7 +14,7 @@ Add a visual only when it makes relationships, structure, status or proportions 
 ```html
 <div class="iu-ph">One-line summary of what the visual shows</div>
 <script type="application/x-iu-view" data-lang="de">{"type":"items","items":[{"label":"Example"}]}</script>
-<script type="module">import('https://cdn.jsdelivr.net/gh/kschlt/inline-visuals@5432e4aa893bda512054b7a464d05a2651562ec4/dist/widget.min.js').then(m=>m.render(),()=>document.querySelectorAll('.iu-ph').forEach(p=>p.append(' (Grafik nicht geladen)')))</script>
+<script type="module">import('https://cdn.jsdelivr.net/gh/kschlt/inline-visuals@d1bc24c3aadaf031613fd6bed192c18ce658b31c/dist/widget.min.js').then(m=>m.render(),()=>document.querySelectorAll('.iu-ph').forEach(p=>p.append(' (Grafik nicht geladen)')))</script>
 ```
 
    - Draw only with this code: no other card of the widget tool (such as its chart card), no SVG or HTML of your own.
