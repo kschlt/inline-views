@@ -1,0 +1,13 @@
+{"type":"graph",
+ "nodes":[
+  {"id":"web","label":"Web app","icon":"laptop"},
+  {"id":"api","label":"Orders API","icon":"code"},
+  {"id":"job","label":"Report job","icon":"clock"},
+  {"id":"db","label":"Orders database","icon":"data"},
+  {"id":"replica","label":"Read replica","icon":"data"}],
+ "edges":[
+  {"from":"web","to":"api","label":"HTTPS"},
+  {"from":"api","to":"db","label":"reads, writes"},
+  {"from":"db","to":"replica","label":"copies","style":"dashed"},
+  {"from":"job","to":"replica","label":"reads"},
+  {"from":"web","to":"db","label":"not allowed","style":"blocked"}]}

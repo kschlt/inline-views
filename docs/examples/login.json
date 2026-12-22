@@ -1,0 +1,11 @@
+{"type":"sequence",
+ "participants":[{"id":"Browser"},{"id":"App"},{"id":"Google"}],
+ "messages":[
+  {"from":"Browser","to":"App","label":"Sign in"},
+  {"from":"App","to":"Browser","label":"redirect to Google","reply":true},
+  {"from":"Browser","to":"Google","label":"log in, give consent"},
+  {"from":"Google","to":"Browser","label":"one-time code","reply":true},
+  {"from":"Browser","to":"App","label":"code"},
+  {"from":"App","to":"Google","label":"code + client secret"},
+  {"from":"Google","to":"App","label":"ID token","reply":true},
+  {"from":"App","to":"Browser","label":"session cookie","reply":true}]}

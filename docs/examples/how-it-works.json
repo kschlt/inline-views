@@ -1,0 +1,14 @@
+{"type":"graph",
+ "nodes":[
+  {"id":"you","label":"You","subtitle":"ask a question","icon":"person"},
+  {"id":"claude","label":"Claude","subtitle":"writes text + view","icon":"agent"},
+  {"id":"guide","label":"Guide","subtitle":"installed as a skill","icon":"book"},
+  {"id":"renderer","label":"Renderer","subtitle":"plain code, no AI","icon":"gear"},
+  {"id":"app","label":"Claude app","subtitle":"widget in the reply","icon":"phone"},
+  {"id":"term","label":"Terminal","subtitle":"drawing made of text","icon":"laptop"}],
+ "edges":[
+  {"from":"you","to":"claude"},
+  {"from":"guide","to":"claude","label":"explains views"},
+  {"from":"claude","to":"renderer","label":"view"},
+  {"from":"renderer","to":"app","label":"HTML/SVG"},
+  {"from":"renderer","to":"term","label":"characters"}]}
