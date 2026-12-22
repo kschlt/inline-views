@@ -3,7 +3,7 @@ name: inline-visuals
 description: "Draw a process, relations, states, numbers, dates, options or a layout inline in a reply."
 ---
 
-# Inline visuals (inline-views v0.1.0-alpha.7)
+# Inline visuals (inline-visuals v0.1.0-alpha.8)
 
 Add a visual only when it makes relationships, structure, status or proportions faster to grasp than prose; otherwise plain Markdown is correct. A visual replaces the prose it conveys: do not repeat its content. Give context before it, ask the actual question after it. You describe the content as one strict JSON object (a view); a fixed renderer draws it.
 
@@ -14,14 +14,14 @@ Add a visual only when it makes relationships, structure, status or proportions 
 ```html
 <div class="iu-ph">One-line summary of what the visual shows</div>
 <script type="application/x-iu-view" data-lang="de">{"type":"items","items":[{"label":"Example"}]}</script>
-<script type="module">import('https://cdn.jsdelivr.net/gh/kschlt/inline-views@e5720ef8d0ea152626bec0e8fe5bda5afb26308e/dist/widget.min.js').then(m=>m.render(),()=>document.querySelectorAll('.iu-ph').forEach(p=>p.append(' (Grafik nicht geladen)')))</script>
+<script type="module">import('https://cdn.jsdelivr.net/gh/kschlt/inline-visuals@5432e4aa893bda512054b7a464d05a2651562ec4/dist/widget.min.js').then(m=>m.render(),()=>document.querySelectorAll('.iu-ph').forEach(p=>p.append(' (Grafik nicht geladen)')))</script>
 ```
 
    - Draw only with this code: no other card of the widget tool (such as its chart card), no SVG or HTML of your own.
    - Keep the visible summary line: the Claude iOS app does not show a widget made only of scripts.
    - Keep the whole `widget_code` under 6,800 bytes: the iOS app refuses larger ones.
    - Keep the commit in the import URL exactly as it is.
-2. **Claude Code in a terminal with the inline-views plugin installed**: write the JSON in a fenced block with language `view` inside the reply. Start the reply with a sentence, never with the block.
+2. **Claude Code in a terminal with the inline-visuals plugin installed**: write the JSON in a fenced block with language `view` inside the reply. Start the reply with a sentence, never with the block.
 3. **Anywhere else**: use plain Markdown. A `view` block would only show as source code.
 
 ## Views
