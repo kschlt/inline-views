@@ -53,6 +53,15 @@ claude plugin update inline-views@inline-views
 Skills of your claude.ai account also load in the terminal when you are signed in with the same account. `inline-visuals`
 is written for that: in a terminal with the plugin it writes `view` blocks. The plugin is still needed, because it does the drawing.
 
+### Optional: smaller or local models
+
+Sonnet and larger models load the skill by themselves. Smaller ones often overlook it: Haiku loaded it in 0 of 3 test threads,
+and in 3 of 3 with this line. Add it to the instructions of a project where you use such a model:
+
+```
+If a visual would help, load the skill `inline-visuals` first.
+```
+
 ## Use in a widget
 
 ```html

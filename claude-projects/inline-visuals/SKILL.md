@@ -1,6 +1,6 @@
 ---
 name: inline-visuals
-description: Draw a graph, chart, table, timeline, matrix, sequence, data model or sketch inline in a reply. Load this before you answer when the user asks about or describes a process, who does what in which order, relations, a trend in numbers or a comparison, even if they do not ask for a picture. Not for simple answers.
+description: "Draw a process, relations, states, numbers, dates, options or a layout inline in a reply."
 ---
 
 # Inline visuals (inline-views v0.1.0-alpha.5)
@@ -17,9 +17,10 @@ Add a visual only when it makes relationships, structure, status or proportions 
 <script type="module">import('https://cdn.jsdelivr.net/gh/kschlt/inline-views@fbc93079e86e02cddec521d322888aabfb27d8f9/dist/widget.min.js').then(m=>m.render(),()=>document.querySelectorAll('.iu-ph').forEach(p=>p.append(' (Grafik nicht geladen)')))</script>
 ```
 
+   - Draw only with this code: no other card of the widget tool (such as its chart card), no SVG or HTML of your own.
    - Keep the visible summary line: the Claude iOS app does not show a widget made only of scripts.
    - Keep the whole `widget_code` under 6,800 bytes: the iOS app refuses larger ones.
-   - Write `</` inside JSON strings as `<\/`.
+   - Months in JSON dates are English even in a German reply: `"3 Mar"`, `"1 May"`, never `"3. März"`.
    - Keep the commit in the import URL exactly as it is.
 2. **Claude Code in a terminal with the inline-views plugin installed**: write the JSON in a fenced block with language `view` inside the reply. Start the reply with a sentence, never with the block.
 3. **Anywhere else**: use plain Markdown. A `view` block would only show as source code.
