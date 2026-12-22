@@ -7,6 +7,17 @@ release; prereleases (`-alpha.N`, `-beta.N`) are for testing only.
 
 ## [Unreleased]
 
+## [0.1.0-alpha.9] - 2026-12-22
+
+### Changed
+- `README.md` explains what the project is for, with example views and pictures from the terminal and the app. Installation
+  details moved to `docs/install.md`, use in other tools to `docs/embedding.md`.
+- Plugin, fullscreen: tabs keep what you switched to when a newer view comes, and tabs inside tabs can be switched too. Arrow keys
+  no longer switch tabs after a click; for the keyboard there is the `tabRow` option.
+
+### Fixed
+- Plugin, fullscreen: text typed after a click on a tab reaches the prompt. Before, it was lost until Esc.
+
 ## [0.1.0-alpha.8] - 2026-12-22
 
 ### Changed
@@ -126,7 +137,8 @@ First prerelease, for testing inside Claude widgets.
   composition (row, column, grid, panel), tabs, reveal.
 - Theme taken from the host's CSS variables (light and dark); no network calls, storage or eval of author content.
 
-[Unreleased]: https://github.com/kschlt/inline-visuals/compare/v0.1.0-alpha.8...HEAD
+[Unreleased]: https://github.com/kschlt/inline-visuals/compare/v0.1.0-alpha.9...HEAD
+[0.1.0-alpha.9]: https://github.com/kschlt/inline-visuals/releases/tag/v0.1.0-alpha.9
 [0.1.0-alpha.8]: https://github.com/kschlt/inline-visuals/releases/tag/v0.1.0-alpha.8
 [0.1.0-alpha.7]: https://github.com/kschlt/inline-visuals/releases/tag/v0.1.0-alpha.7
 [0.1.0-alpha.6]: https://github.com/kschlt/inline-visuals/releases/tag/v0.1.0-alpha.6
