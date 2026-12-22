@@ -96,13 +96,9 @@ Restart Claude Code and ask: *"Show me what happens when someone logs in with Go
 
 This is made for chats inside a project. On Free, Pro and Max plans, code execution must be on under **Settings > Capabilities**.
 
-1. Pack the guide for Claude (a *skill*) as a ZIP file:
-
-   ```
-   git clone https://github.com/kschlt/inline-visuals
-   cd inline-visuals/claude-projects && zip -r inline-visuals.zip inline-visuals
-   ```
-2. In Claude, open **Customize > Skills**, choose **+**, **Create skill**, **Upload a skill**, and pick the ZIP file.
+1. On [claude.ai/customize/plugins](https://claude.ai/customize/plugins), choose **Add > Add marketplace** and enter
+   `kschlt/inline-visuals`.
+2. Add the plugin **inline-visuals**. If you uploaded the skill `inline-visuals` of an earlier version, delete it.
 3. Open a **new** chat in a project and ask: *"Show me what happens when someone logs in with Google."*
 
 Updating, options, smaller models and what to do if no picture appears: [docs/install.md](docs/install.md).
@@ -124,7 +120,7 @@ Updating, options, smaller models and what to do if no picture appears: [docs/in
 ## Good to know
 
 - **A clear picture can still be wrong.** The renderer draws faithfully what Claude wrote; it cannot check whether that is true.
-- **Not everywhere.** The VS Code extension and the desktop app's Claude Code show the JSON instead of a drawing.
+- **Tested on macOS only.** The plugin also draws in the VS Code extension and in the Code tab of the desktop app. VS Code puts a frame and the plugin's name around such a reply.
 - **Claude decides when to draw.** Sonnet and larger models usually do it by themselves; small ones such as Haiku often need
   [one extra line](docs/install.md#smaller-or-local-models). You can always ask for a drawing.
 - **Privacy.** The terminal plugin only draws: it uses no network, files or processes. The app works differently: each drawing

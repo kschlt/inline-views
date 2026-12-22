@@ -7,6 +7,22 @@ release; prereleases (`-alpha.N`, `-beta.N`) are for testing only.
 
 ## [Unreleased]
 
+## [0.1.0-alpha.10] - 2026-12-22
+
+### Added
+- Plugin: views are drawn in the VS Code extension and in the desktop app's Code tab. Graphs, charts and sketches are sharp
+  pictures that follow the app's light or dark theme; tables, metrics and tabs are the app's own elements.
+
+### Changed
+- **One skill for everything.** The plugin's skill now also draws in Claude projects, so add the plugin to your claude.ai account and
+  delete the separate skill `inline-visuals` there. The folder `claude-projects/` is gone; old drawings keep working.
+- Timeline: where some entries have a status, an entry without one is grey. Before, it was as blue as an active one.
+
+### Fixed
+- Lists of a sequence: step numbers from 10 on stay on one line.
+- Plugin, fullscreen: tabs inside a `grid` keep what you switched to when the window gets narrower. Before, the drawing could turn
+  into its source.
+
 ## [0.1.0-alpha.9] - 2026-12-22
 
 ### Changed
@@ -137,7 +153,8 @@ First prerelease, for testing inside Claude widgets.
   composition (row, column, grid, panel), tabs, reveal.
 - Theme taken from the host's CSS variables (light and dark); no network calls, storage or eval of author content.
 
-[Unreleased]: https://github.com/kschlt/inline-visuals/compare/v0.1.0-alpha.9...HEAD
+[Unreleased]: https://github.com/kschlt/inline-visuals/compare/v0.1.0-alpha.10...HEAD
+[0.1.0-alpha.10]: https://github.com/kschlt/inline-visuals/releases/tag/v0.1.0-alpha.10
 [0.1.0-alpha.9]: https://github.com/kschlt/inline-visuals/releases/tag/v0.1.0-alpha.9
 [0.1.0-alpha.8]: https://github.com/kschlt/inline-visuals/releases/tag/v0.1.0-alpha.8
 [0.1.0-alpha.7]: https://github.com/kschlt/inline-visuals/releases/tag/v0.1.0-alpha.7
