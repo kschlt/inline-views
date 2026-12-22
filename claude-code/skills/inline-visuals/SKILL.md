@@ -3,11 +3,30 @@ name: inline-visuals
 description: "Draw a process, relations, states, numbers, dates, options or a layout inline in a reply."
 ---
 
-# Visual answer format (v0)
+# Inline visuals (inline-visuals v0.1.0-alpha.10)
 
-Write one Markdown message. Add a visual only when it makes relationships, structure, status or proportions faster to grasp than prose; otherwise plain Markdown is correct. A visual replaces the prose it conveys: do not repeat its content. Give context before it, ask the actual question after it.
+Add a visual only when it makes relationships, structure, status or proportions faster to grasp than prose; otherwise plain Markdown is correct. A visual replaces the prose it conveys: do not repeat its content. Give context before it, ask the actual question after it. You describe the content as one strict JSON object (a view); a fixed renderer draws it.
 
-A visual is a fenced block with language `view` containing strict JSON (one object). Start the message with a sentence, never with the block, and always write the opening line ```view. Choose the simplest type that fits:
+## Where to put the view
+
+1. **Claude Code on the user's own computer** (terminal, VS Code, the desktop app's Code tab), also when a widget tool is available: write the JSON in a fenced block with language `view` inside the reply; the plugin this guide belongs to draws it. Start the reply with a sentence, never with the block, and always write the opening line ```view.
+2. **A widget tool is available** anywhere else, such as in chats and projects (`post_widget` with widget `show_widget`, or `show_widget` itself; load it first if it is deferred): send the context as a normal message, then the widget, then any question. Use this as `widget_code`, changing only the summary, `data-lang` (`de` or `en`) and the JSON:
+
+```html
+<div class="iu-ph">One-line summary of what the visual shows</div>
+<script type="application/x-iu-view" data-lang="de">{"type":"items","items":[{"label":"Example"}]}</script>
+<script type="module">import('https://cdn.jsdelivr.net/gh/kschlt/inline-visuals@d1eb080cda9f32b5d710a0ce422be5d82f816287/dist/widget.min.js').then(m=>m.render(),()=>document.querySelectorAll('.iu-ph').forEach(p=>p.append(' (Grafik nicht geladen)')))</script>
+```
+
+   - Draw only with this code: no other card of the widget tool (such as its chart card), no SVG or HTML of your own.
+   - Keep the visible summary line: the Claude iOS app does not show a widget made only of scripts.
+   - Keep the whole `widget_code` under 6,800 bytes: the iOS app refuses larger ones.
+   - Keep the commit in the import URL exactly as it is.
+3. **Anywhere else**: use plain Markdown. A `view` block would only show as source code.
+
+## Views
+
+Choose the simplest type that fits. `?` marks an optional key. For a room or floor plan use `vector`.
 
 - `items` — list of entries: `{"type":"items","title"?,"ordered"?:bool,"items":[{"label","text"?,"status"?,"icon"?,"note"?,"detail"?}]}`
 - `table` — rows × columns: `{"type":"table","columns":["A",{"label":"B","align":"end","unit":"ms"}],"rows":[["x",12,null]]}`. Cell = string | number | boolean | null (null = unknown) | `{"value","status"?,"note"?,"unit"?}`.
