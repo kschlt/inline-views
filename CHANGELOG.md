@@ -7,6 +7,14 @@ release; prereleases (`-alpha.N`, `-beta.N`) are for testing only.
 
 ## [Unreleased]
 
+## [0.1.0-alpha.8] - 2026-12-22
+
+### Changed
+- **The project is now called `inline-visuals`** (before: `inline-views`): repository, package, plugin, marketplace and the plugin's
+  skill. An installed plugin must be installed again once, see "Coming from inline-views" in the README. Old CDN addresses and
+  pinned releases keep working. The view format is unchanged.
+- The plugin's skill has the same short description as the skill for Claude projects.
+
 ## [0.1.0-alpha.7] - 2026-12-22
 
 ### Changed
@@ -118,11 +126,12 @@ First prerelease, for testing inside Claude widgets.
   composition (row, column, grid, panel), tabs, reveal.
 - Theme taken from the host's CSS variables (light and dark); no network calls, storage or eval of author content.
 
-[Unreleased]: https://github.com/kschlt/inline-views/compare/v0.1.0-alpha.7...HEAD
-[0.1.0-alpha.7]: https://github.com/kschlt/inline-views/releases/tag/v0.1.0-alpha.7
-[0.1.0-alpha.6]: https://github.com/kschlt/inline-views/releases/tag/v0.1.0-alpha.6
-[0.1.0-alpha.5]: https://github.com/kschlt/inline-views/releases/tag/v0.1.0-alpha.5
-[0.1.0-alpha.4]: https://github.com/kschlt/inline-views/releases/tag/v0.1.0-alpha.4
-[0.1.0-alpha.3]: https://github.com/kschlt/inline-views/releases/tag/v0.1.0-alpha.3
-[0.1.0-alpha.2]: https://github.com/kschlt/inline-views/releases/tag/v0.1.0-alpha.2
-[0.1.0-alpha.1]: https://github.com/kschlt/inline-views/releases/tag/v0.1.0-alpha.1
+[Unreleased]: https://github.com/kschlt/inline-visuals/compare/v0.1.0-alpha.8...HEAD
+[0.1.0-alpha.8]: https://github.com/kschlt/inline-visuals/releases/tag/v0.1.0-alpha.8
+[0.1.0-alpha.7]: https://github.com/kschlt/inline-visuals/releases/tag/v0.1.0-alpha.7
+[0.1.0-alpha.6]: https://github.com/kschlt/inline-visuals/releases/tag/v0.1.0-alpha.6
+[0.1.0-alpha.5]: https://github.com/kschlt/inline-visuals/releases/tag/v0.1.0-alpha.5
+[0.1.0-alpha.4]: https://github.com/kschlt/inline-visuals/releases/tag/v0.1.0-alpha.4
+[0.1.0-alpha.3]: https://github.com/kschlt/inline-visuals/releases/tag/v0.1.0-alpha.3
+[0.1.0-alpha.2]: https://github.com/kschlt/inline-visuals/releases/tag/v0.1.0-alpha.2
+[0.1.0-alpha.1]: https://github.com/kschlt/inline-visuals/releases/tag/v0.1.0-alpha.1

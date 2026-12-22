@@ -1,11 +1,11 @@
 {
-  "name": "inline-views",
+  "name": "inline-visuals",
   "owner": {
     "name": "kschlt"
   },
   "plugins": [
     {
-      "name": "inline-views",
+      "name": "inline-visuals",
       "source": "./claude-code",
       "description": "Draws ```view blocks (graphs, charts, tables, metrics, sketches, tabs) inside Claude's replies in the terminal. Display only."
     }

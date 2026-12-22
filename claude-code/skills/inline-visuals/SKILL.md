@@ -1,6 +1,6 @@
 ---
-name: inline-views
-description: Draw a graph, chart, table, metrics, timeline, layout sketch or switchable options inline in your reply. Load this before you answer when relations, a process, states, a trend, a status or a comparison of options is faster to grasp as a picture than as prose. Not for simple answers.
+name: inline-visuals
+description: "Draw a process, relations, states, numbers, dates, options or a layout inline in a reply."
 ---
 
 # Visual answer format (v0)
