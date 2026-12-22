@@ -1,8 +1,57 @@
 # inline-views
 
 Renders compact view JSON (graphs, tables, metrics, charts, lists, tabs, reveal) as accessible HTML/SVG inside a chat widget.
-The author writes the view; this file draws it deterministically, in the host's theme. This repo holds only the built bundles, the Claude Code plugin
-and the authoring guide for that version ([AUTHORING.md](AUTHORING.md)); it is built from a private workbench.
+The author writes the view; this file draws it deterministically, in the host's theme. This repo holds only the built bundles, the Claude Code plugin,
+the skill for Claude projects and the authoring guide for that version ([AUTHORING.md](AUTHORING.md)); it is built from a private workbench.
+
+## Install
+
+Claude needs two things: the renderer, which each widget loads by itself, and the guide, which tells Claude that the renderer
+exists and how to write a view. Installing means giving Claude the guide. There is one way per place:
+
+| Where you use Claude | What to install | Applies to |
+|---|---|---|
+| Claude projects, web and app | the skill [inline-visuals](claude-projects/inline-visuals/SKILL.md) | every project of your account |
+| Claude Code in a terminal | the plugin in [claude-code/](claude-code) | every folder on that computer |
+
+### Claude projects (web and app)
+
+1. Get the folder `claude-projects/inline-visuals` from this repo and pack it as a ZIP file:
+
+   ```
+   git clone https://github.com/kschlt/inline-views
+   cd inline-views/claude-projects && zip -r inline-visuals.zip inline-visuals
+   ```
+2. In Claude, open **Customize > Skills**, choose **+**, **Create skill**, **Upload a skill**, and pick the ZIP file.
+   On Free, Pro and Max plans, code execution must be on under **Settings > Capabilities**
+   ([Claude help](https://support.claude.com/en/articles/12512180-use-skills-in-claude)).
+3. Test it in a **new** thread: "Show me what happens when someone logs in with Google." Claude should answer with a drawing.
+   If you see JSON or only text, check that the skill is switched on, and ask for a drawing explicitly.
+
+To update, delete the skill and upload the one of the new release. The skill names the exact renderer version it loads, so
+nothing changes until you do, and drawings in old messages keep working.
+
+Do not add the plugin to your claude.ai account as well. Its guide writes `view` code blocks for the terminal, and a project
+shows those as source code.
+
+Without the skill, you can paste the text of `SKILL.md` below its header into the instructions of one project (not
+tested). That covers that project only, and Claude reads the whole guide in every thread, needed or not.
+
+### Claude Code (terminal)
+
+```
+claude plugin install inline-views --marketplace kschlt/inline-views
+```
+
+Then restart Claude Code. To update:
+
+```
+claude plugin marketplace update inline-views
+claude plugin update inline-views@inline-views
+```
+
+Skills of your claude.ai account also load in the terminal when you are signed in with the same account. `inline-visuals`
+is written for that: in a terminal with the plugin it writes `view` blocks. The plugin is still needed, because it does the drawing.
 
 ## Use in a widget
 
@@ -21,13 +70,8 @@ and the authoring guide for that version ([AUTHORING.md](AUTHORING.md)); it is b
 
 ## Use in Claude Code (experimental)
 
-The plugin in [claude-code/](claude-code) draws view blocks in the terminal. At the prompt:
-
-```
-/plugin install inline-views --marketplace kschlt/inline-views
-```
-
-Or for one session, from a checkout: `claude --plugin-dir inline-views/claude-code`.
+The plugin in [claude-code/](claude-code) draws view blocks in the terminal. [Install it](#claude-code-terminal), or try it for
+one session from a checkout: `claude --plugin-dir inline-views/claude-code`.
 
 - The guide comes along as a skill, which Claude loads when a picture helps. To save that step, put the text of
   [AUTHORING.md](AUTHORING.md) into your own instructions instead.

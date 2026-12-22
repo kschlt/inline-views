@@ -7,6 +7,11 @@ release; prereleases (`-alpha.N`, `-beta.N`) are for testing only.
 
 ## [Unreleased]
 
+### Added
+- `claude-projects/inline-visuals/SKILL.md`: the guide as a skill for a claude.ai account, so that every project can draw views.
+  It pins the renderer of v0.1.0-alpha.5.
+- `README.md`: how to install, for Claude projects and for Claude Code.
+
 ## [0.1.0-alpha.5] - 2026-12-16
 
 ### Added
