@@ -84,8 +84,8 @@ one session from a checkout: `claude --plugin-dir inline-views/claude-code`.
 
 - The guide comes along as a skill, which Claude loads when a picture helps. To save that step, put the text of
   [AUTHORING.md](AUTHORING.md) into your own instructions instead.
-- The drawing follows the window's width and your theme. In fullscreen you switch tabs by click or arrow keys; elsewhere
-  all tabs are visible. The option `tabRow` adds a row above the prompt to switch the latest ones by keyboard.
+- The drawing follows the window's width and your theme. In fullscreen you switch tabs by click, and by arrow keys after a
+  click; elsewhere all tabs are visible. The option `tabRow` adds a row above the prompt to switch the latest ones by keyboard alone.
 - It only draws. It has no tool, permission or prompt hooks and uses no network, files or processes. A block that does not
   parse stays a normal code block, and `/copy` always gives the source.
 - Terminal only: the VS Code extension and the Desktop app show the source.

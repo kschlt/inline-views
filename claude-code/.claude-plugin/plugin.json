@@ -1,6 +1,6 @@
 {
   "name": "inline-views",
-  "version": "0.1.0-alpha.6",
+  "version": "0.1.0-alpha.7",
   "description": "Draws ```view blocks (graphs, charts, tables, metrics, sketches, tabs) inside Claude's replies in the terminal. Display only.",
   "author": {
     "name": "kschlt",
@@ -22,7 +22,7 @@
     "tabRow": {
       "type": "boolean",
       "title": "Tab row above the prompt",
-      "description": "Outside fullscreen: switch the latest tabs or detail by keyboard (ctrl+x tab, arrows, Enter) instead of showing all of it at once",
+      "description": "Switch the latest tabs or detail by keyboard (ctrl+x tab, arrows, Enter), without a click. Outside fullscreen this replaces showing all of it at once",
       "default": false
     }
   }

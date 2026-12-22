@@ -9,18 +9,19 @@ export type Ctx = {
   words: Words
   cur?: number                                // state of the top tabs/reveal; undefined = show every state
   client?: (node: any, key: string) => any    // fullscreen: a Client draws tabs and reveal
+  press?: (cur: number) => void               // with `cur`, fullscreen: the labels can be clicked too
 }
 
 export const WORDS: Record<'en' | 'de', Words> = {
-  en: { drawing: 'Drawing …', row: 'View (ctrl+x tab)', keys: '←/→ or click · switching is not choosing', open: '(Enter or click)' },
-  de: { drawing: 'Ansicht wird gezeichnet …', row: 'Ansicht (ctrl+x tab)', keys: '←/→ oder Klick · Umschalten ist keine Auswahl', open: '(Enter oder Klick)' },
+  en: { drawing: 'Drawing …', row: 'View (ctrl+x tab, ←/→, Enter)', keys: 'click, then ←/→ · Esc: back to the prompt · switching is not choosing', open: '(click)' },
+  de: { drawing: 'Ansicht wird gezeichnet …', row: 'Ansicht (ctrl+x tab, ←/→, Enter)', keys: 'Klick, dann ←/→ · Esc: zurück zur Eingabe · Umschalten ist keine Auswahl', open: '(Klick)' },
 }
 
 /** `p` is the path in the tree: stable keys, so a redraw keeps instances. `grow` fills a row's height. */
 export function draw(n: any, c: Ctx, p = '0', grow = false): any {
-  const { Box, Text, Markdown } = c.E
+  const { Box, Text, Markdown, Button } = c.E
   const key = `${c.key}:${p}`
-  const kid = (ch: any, i: number | string, g = false) => draw(ch, { ...c, cur: undefined }, `${p}.${i}`, g)
+  const kid = (ch: any, i: number | string, g = false) => draw(ch, { ...c, cur: undefined, press: undefined }, `${p}.${i}`, g)
   switch (n.k) {
     case 'line': {
       if (n.lead) {
@@ -47,13 +48,15 @@ export function draw(n: any, c: Ctx, p = '0', grow = false): any {
       )
     }
     case 'tabs': {
-      if (c.client) return c.client(n, key)
+      if (c.client && c.cur === undefined) return c.client(n, key)
       const title = n.title ? <Text bold>{n.title}</Text> : null
       if (c.cur !== undefined) {
         return (
           <Box key={key} flexDirection="column" gap={1}>
             {title}
-            <Text>{n.labels.map((l: string, i: number) => <Text key={`l${i}`} bold={i === c.cur} color={i === c.cur ? 'suggestion' : undefined} dimColor={i !== c.cur}>{`${i === c.cur ? '▸' : ' '} ${l}   `}</Text>)}</Text>
+            {c.press
+              ? <Box flexDirection="row" flexWrap="wrap" gap={1}>{n.labels.map((l: string, i: number) => <Button key={`${key}:t${i}`} label={l} variant={i === c.cur ? 'primary' : undefined} dimColor={i !== c.cur} onPress={() => c.press!(i)} />)}</Box>
+              : <Text>{n.labels.map((l: string, i: number) => <Text key={`l${i}`} bold={i === c.cur} color={i === c.cur ? 'suggestion' : undefined} dimColor={i !== c.cur}>{`${i === c.cur ? '▸' : ' '} ${l}   `}</Text>)}</Text>}
             {kid(n.panes[c.cur], c.cur)}
           </Box>
         )
@@ -71,11 +74,13 @@ export function draw(n: any, c: Ctx, p = '0', grow = false): any {
       )
     }
     case 'reveal': {
-      if (c.client) return c.client(n, key)
+      if (c.client && c.cur === undefined) return c.client(n, key)
       const open = c.cur !== 0
       return (
         <Box key={key} flexDirection="column">
-          <Text bold>{open ? '▾' : '▸'} {n.summary}</Text>
+          {c.press && c.cur !== undefined
+            ? <Button key={`${key}:t`} label={`${open ? '▾' : '▸'} ${n.summary}`} onPress={() => c.press!(open ? 0 : 1)} />
+            : <Text bold>{open ? '▾' : '▸'} {n.summary}</Text>}
           {open ? <Box flexDirection="column" paddingLeft={2}>{kid(n.ch, 0)}</Box> : null}
         </Box>
       )
