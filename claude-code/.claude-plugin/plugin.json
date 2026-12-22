@@ -1,12 +1,12 @@
 {
-  "name": "inline-views",
-  "version": "0.1.0-alpha.7",
+  "name": "inline-visuals",
+  "version": "0.1.0-alpha.8",
   "description": "Draws ```view blocks (graphs, charts, tables, metrics, sketches, tabs) inside Claude's replies in the terminal. Display only.",
   "author": {
     "name": "kschlt",
-    "url": "https://github.com/kschlt/inline-views"
+    "url": "https://github.com/kschlt/inline-visuals"
   },
-  "repository": "https://github.com/kschlt/inline-views",
+  "repository": "https://github.com/kschlt/inline-visuals",
   "license": "MIT",
   "userConfig": {
     "lang": {

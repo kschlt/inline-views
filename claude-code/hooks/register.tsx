@@ -1,4 +1,4 @@
-// inline-views for Claude Code: draws ```view blocks of an assistant reply at the terminal's CodeBlock site.
+// inline-visuals for Claude Code: draws ```view blocks of an assistant reply at the terminal's CodeBlock site.
 // Display only: no tool, permission, prompt or plan hooks; no network, files, processes or clipboard. Any other
 // language, and any block that does not parse, stays the normal code block. /copy and the stored message keep the source.
 //

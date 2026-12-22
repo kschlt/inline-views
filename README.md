@@ -1,4 +1,4 @@
-# inline-views
+# inline-visuals
 
 Renders compact view JSON (graphs, tables, metrics, charts, lists, tabs, reveal) as accessible HTML/SVG inside a chat widget.
 The author writes the view; this file draws it deterministically, in the host's theme. This repo holds only the built bundles, the Claude Code plugin,
@@ -19,8 +19,8 @@ exists and how to write a view. Installing means giving Claude the guide. There 
 1. Get the folder `claude-projects/inline-visuals` from this repo and pack it as a ZIP file:
 
    ```
-   git clone https://github.com/kschlt/inline-views
-   cd inline-views/claude-projects && zip -r inline-visuals.zip inline-visuals
+   git clone https://github.com/kschlt/inline-visuals
+   cd inline-visuals/claude-projects && zip -r inline-visuals.zip inline-visuals
    ```
 2. In Claude, open **Customize > Skills**, choose **+**, **Create skill**, **Upload a skill**, and pick the ZIP file.
    On Free, Pro and Max plans, code execution must be on under **Settings > Capabilities**
@@ -40,18 +40,32 @@ tested). That covers that project only, and Claude reads the whole guide in ever
 ### Claude Code (terminal)
 
 ```
-claude plugin install inline-views --marketplace kschlt/inline-views
+claude plugin install inline-visuals --marketplace kschlt/inline-visuals
 ```
 
 Then restart Claude Code. To update:
 
 ```
-claude plugin marketplace update inline-views
-claude plugin update inline-views@inline-views
+claude plugin marketplace update inline-visuals
+claude plugin update inline-visuals@inline-visuals
 ```
 
 Skills of your claude.ai account also load in the terminal when you are signed in with the same account. `inline-visuals`
 is written for that: in a terminal with the plugin it writes `view` blocks. The plugin is still needed, because it does the drawing.
+It brings the same guide along, so it also works without a claude.ai account.
+
+### Coming from inline-views
+
+Up to 0.1.0-alpha.7 this project was called `inline-views`. Drawings in old messages and installs pinned to an old release
+keep working. An installed plugin does not switch by itself; run this once, then restart Claude Code:
+
+```
+claude plugin uninstall inline-views@inline-views
+claude plugin marketplace remove inline-views
+claude plugin install inline-visuals --marketplace kschlt/inline-visuals
+```
+
+Plugin options (`lang`, `tabRow`) start at their defaults again. Set them with `/plugin configure inline-visuals@inline-visuals`.
 
 ### Optional: smaller or local models
 
@@ -67,7 +81,7 @@ If a visual would help, load the skill `inline-visuals` first.
 ```html
 <div class="iu-ph">One-line summary of what the visual shows</div>
 <script type="application/x-iu-view" data-lang="de">{"type":"items","items":[{"label":"Example"}]}</script>
-<script type="module">import('https://cdn.jsdelivr.net/gh/kschlt/inline-views@COMMIT_SHA/dist/widget.min.js').then(m=>m.render(),()=>document.querySelectorAll('.iu-ph').forEach(p=>p.append(' (Grafik nicht geladen)')))</script>
+<script type="module">import('https://cdn.jsdelivr.net/gh/kschlt/inline-visuals@COMMIT_SHA/dist/widget.min.js').then(m=>m.render(),()=>document.querySelectorAll('.iu-ph').forEach(p=>p.append(' (Grafik nicht geladen)')))</script>
 ```
 
 - The placeholder must be visible markup: a widget that consists only of scripts is not shown by the Claude iOS app.
@@ -80,7 +94,7 @@ If a visual would help, load the skill `inline-visuals` first.
 ## Use in Claude Code (experimental)
 
 The plugin in [claude-code/](claude-code) draws view blocks in the terminal. [Install it](#claude-code-terminal), or try it for
-one session from a checkout: `claude --plugin-dir inline-views/claude-code`.
+one session from a checkout: `claude --plugin-dir inline-visuals/claude-code`.
 
 - The guide comes along as a skill, which Claude loads when a picture helps. To save that step, put the text of
   [AUTHORING.md](AUTHORING.md) into your own instructions instead.
