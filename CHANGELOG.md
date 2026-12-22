@@ -7,6 +7,23 @@ release; prereleases (`-alpha.N`, `-beta.N`) are for testing only.
 
 ## [Unreleased]
 
+## [0.1.0-alpha.7] - 2026-12-22
+
+### Changed
+- Plugin: the `tabRow` option also works in fullscreen. The labels of the latest view can be clicked there as before.
+- Terminal line charts are 10 to 16 rows high, whichever puts the dots closest to their values; different neighbouring values
+  share a row less often.
+- Terminal `matrix`: the middle row and column are named ("medium") when something stands there.
+
+### Fixed
+- Plugin: the hint under tabs says that arrow keys need a click first and that Esc returns to the prompt.
+- Terminal: with `lang: "de"` the renderer's own words are German everywhere, also in `timeline`, state machines and lists.
+- Terminal: long words break after their own hyphen or between syllables; in a `matrix` no bullet stands alone on a line.
+- Terminal: a status is no longer said twice when the text already opens with it ("✓ Tests — passed").
+- Terminal range charts: a range narrower than its dot keeps both ends.
+- The message for an unknown chart kind lists `point`.
+- `SHA256SUMS` covers `claude-code/hooks/terminal.d.mts`.
+
 ## [0.1.0-alpha.6] - 2026-12-22
 
 ### Added
@@ -101,7 +118,8 @@ First prerelease, for testing inside Claude widgets.
   composition (row, column, grid, panel), tabs, reveal.
 - Theme taken from the host's CSS variables (light and dark); no network calls, storage or eval of author content.
 
-[Unreleased]: https://github.com/kschlt/inline-views/compare/v0.1.0-alpha.6...HEAD
+[Unreleased]: https://github.com/kschlt/inline-views/compare/v0.1.0-alpha.7...HEAD
+[0.1.0-alpha.7]: https://github.com/kschlt/inline-views/releases/tag/v0.1.0-alpha.7
 [0.1.0-alpha.6]: https://github.com/kschlt/inline-views/releases/tag/v0.1.0-alpha.6
 [0.1.0-alpha.5]: https://github.com/kschlt/inline-views/releases/tag/v0.1.0-alpha.5
 [0.1.0-alpha.4]: https://github.com/kschlt/inline-views/releases/tag/v0.1.0-alpha.4

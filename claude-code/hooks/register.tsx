@@ -2,8 +2,9 @@
 // Display only: no tool, permission, prompt or plan hooks; no network, files, processes or clipboard. Any other
 // language, and any block that does not parse, stays the normal code block. /copy and the stored message keep the source.
 //
-// Tabs and reveal: in fullscreen, where the terminal reports clicks, a Client switches them. Elsewhere every state is
-// shown, unless the `tabRow` option puts a keyboard row for the latest view above the prompt.
+// Tabs and reveal: in fullscreen, where the terminal reports clicks, a Client switches them; it gets the arrow keys only
+// after a click. Elsewhere every state is shown. The `tabRow` option puts a keyboard row for the latest view above the
+// prompt, in both layouts; that view then follows the row (and, in fullscreen, clicks on its labels).
 import type { Register } from 'claude-code'
 import { renderTerminal } from './terminal.mjs'
 import { WORDS, draw } from './draw'
@@ -28,19 +29,19 @@ export const register: Register = (on, options) => {
     if (!r.ok) return next(e)
     const full = e.viewport?.isFullscreen === true, tree = r.tree
     const client = full ? (node: any, k: string) => <Client key={k} module="./switcher.tsx" props={{ node: JSON.parse(JSON.stringify(node)), lang }} /> : undefined
-    if (tabRow && !full && (tree.k === 'tabs' || tree.k === 'reveal')) {
+    if (tabRow && (tree.k === 'tabs' || tree.k === 'reveal')) {
       if (!seen.has(key)) {
         seen.add(key)
         latest = { key, labels: tree.k === 'tabs' ? tree.labels : [tree.summary], isTabs: tree.k === 'tabs', cur: tree.k === 'tabs' ? 0 : tree.open ? 1 : 0 }
         $.ui.invalidate('ui.render') // the view before shows all its states again, the row shows this one
       }
-      return <Box flexDirection="column">{draw(tree, { E, key, words, cur: latest?.key === key ? latest.cur : undefined })}</Box>
+      if (latest?.key === key) return <Box flexDirection="column">{draw(tree, { E, key, words, client, cur: latest.cur, press: full ? (cur: number) => { if (latest) latest.cur = cur; $.ui.invalidate('ui.render') } : undefined })}</Box>
     }
     return <Box flexDirection="column">{draw(tree, { E, key, words, client })}</Box>
   })
 
   if (tabRow) on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
-    if (e.surface !== 'terminal' || !latest || e.props.isWorking || e.props.hasSurvey || e.viewport?.isFullscreen === true) return next(e)
+    if (e.surface !== 'terminal' || !latest || e.props.isWorking || e.props.hasSurvey) return next(e)
     const { Box, Button, Text } = $.ui.resolve(e)
     const v = latest
     const set = (cur: number) => { v.cur = cur; $.ui.invalidate('ui.render') }
