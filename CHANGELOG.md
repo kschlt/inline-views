@@ -7,6 +7,22 @@ release; prereleases (`-alpha.N`, `-beta.N`) are for testing only.
 
 ## [Unreleased]
 
+## [0.1.0-alpha.6] - 2026-12-22
+
+### Added
+- `claude-projects/inline-visuals/SKILL.md`: the guide as a skill for a claude.ai account, so that every project can draw views.
+  It pins the renderer of this release.
+- `README.md`: how to install, for Claude projects and for Claude Code.
+
+### Fixed
+- `graph`: a return or long edge no longer runs through a box it does not belong to. It takes the other side, or the free row
+  between the boxes.
+- `timeline`: German month names ("3. März", "1. Mär", "6 Dez") are accepted; before, such a view was refused and shown as
+  source. With `lang: "de"` the drawing writes months in German.
+- `graph`: edge labels no longer cover each other or a box. If the first placement is unclear, the drawing gets more room;
+  if no placement is readable at that width, the relations are shown as a list.
+  Known limit: state machines (`start`, `final`) place their labels separately; there, labels can still touch on a phone.
+
 ## [0.1.0-alpha.5] - 2026-12-16
 
 ### Added
@@ -85,7 +101,9 @@ First prerelease, for testing inside Claude widgets.
   composition (row, column, grid, panel), tabs, reveal.
 - Theme taken from the host's CSS variables (light and dark); no network calls, storage or eval of author content.
 
-[Unreleased]: https://github.com/kschlt/inline-views/compare/v0.1.0-alpha.4...HEAD
+[Unreleased]: https://github.com/kschlt/inline-views/compare/v0.1.0-alpha.6...HEAD
+[0.1.0-alpha.6]: https://github.com/kschlt/inline-views/releases/tag/v0.1.0-alpha.6
+[0.1.0-alpha.5]: https://github.com/kschlt/inline-views/releases/tag/v0.1.0-alpha.5
 [0.1.0-alpha.4]: https://github.com/kschlt/inline-views/releases/tag/v0.1.0-alpha.4
 [0.1.0-alpha.3]: https://github.com/kschlt/inline-views/releases/tag/v0.1.0-alpha.3
 [0.1.0-alpha.2]: https://github.com/kschlt/inline-views/releases/tag/v0.1.0-alpha.2
