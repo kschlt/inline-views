@@ -7,6 +7,12 @@ release; prereleases (`-alpha.N`, `-beta.N`) are for testing only.
 
 ## [Unreleased]
 
+## [0.1.0-alpha.11] - 2026-12-23
+
+### Changed
+- Plugin, desktop app and VS Code: in a narrow message column a wide drawing, such as a sequence with four participants, is
+  scaled down further before it turns into text.
+
 ## [0.1.0-alpha.10] - 2026-12-22
 
 ### Added
@@ -153,7 +159,8 @@ First prerelease, for testing inside Claude widgets.
   composition (row, column, grid, panel), tabs, reveal.
 - Theme taken from the host's CSS variables (light and dark); no network calls, storage or eval of author content.
 
-[Unreleased]: https://github.com/kschlt/inline-visuals/compare/v0.1.0-alpha.10...HEAD
+[Unreleased]: https://github.com/kschlt/inline-visuals/compare/v0.1.0-alpha.11...HEAD
+[0.1.0-alpha.11]: https://github.com/kschlt/inline-visuals/releases/tag/v0.1.0-alpha.11
 [0.1.0-alpha.10]: https://github.com/kschlt/inline-visuals/releases/tag/v0.1.0-alpha.10
 [0.1.0-alpha.9]: https://github.com/kschlt/inline-visuals/releases/tag/v0.1.0-alpha.9
 [0.1.0-alpha.8]: https://github.com/kschlt/inline-visuals/releases/tag/v0.1.0-alpha.8
