@@ -1,6 +1,6 @@
 {
   "name": "inline-visuals",
-  "version": "0.1.0-alpha.10",
+  "version": "0.1.0-alpha.11",
   "description": "Draws ```view blocks (graphs, charts, tables, metrics, sketches, tabs) inside Claude's replies in the terminal. Display only.",
   "author": {
     "name": "kschlt",
